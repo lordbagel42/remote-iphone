@@ -807,6 +807,8 @@ class Recorder:
         if not shutil.which("ffmpeg"):
             raise WDAError("unavailable", "ffmpeg is not installed on the phone's host")
         self._expire()
+        # systemd-tmpfiles deletes folders in /tmp untouched for 10 days, and serve runs for weeks.
+        self.dir.mkdir(mode=0o700, parents=True, exist_ok=True)
         if self.proc:  # the last one ended (max_seconds or WDA restarted) and nobody collected it
             self.proc = None
             self._discard()
